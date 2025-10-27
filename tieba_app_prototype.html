@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>百度贴吧移动应用原型</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "SimSun", "宋体", Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.5;
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* 顶部导航栏 */
+        .top-nav {
+            background-color: #f04848;
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .top-nav .logo {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .top-nav .actions {
+            display: flex;
+            gap: 16px;
+        }
+        
+        /* 搜索栏 */
+        .search-bar {
+            background-color: white;
+            padding: 10px 16px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 8px 12px;
+            background-color: #f5f5f5;
+            border: none;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+        
+        /* 分类导航 */
+        .category-nav {
+            background-color: white;
+            padding: 12px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            margin-bottom: 8px;
+        }
+        
+        .category-nav::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .category-item {
+            display: inline-block;
+            padding: 0 16px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .category-item.active {
+            color: #f04848;
+            font-weight: bold;
+        }
+        
+        /* 帖子卡片 */
+        .post-card {
+            background-color: white;
+            margin-bottom: 8px;
+            padding: 16px;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f04848;
+            margin-right: 12px;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .username {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .post-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 2px;
+        }
+        
+        .post-content {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .post-media {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .media-item {
+            aspect-ratio: 1;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+        
+        .post-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* 底部导航栏 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            border-top: 1px solid #eee;
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .nav-item.active {
+            color: #f04848;
+        }
+        
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #ddd;
+            border-radius: 50%;
+        }
+        
+        /* 帖子详情页样式 */
+        .post-detail-container {
+            padding-bottom: 60px;
+        }
+        
+        .detail-post-content {
+            background-color: white;
+            padding: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .post-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        
+        .detail-post-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .comment-section {
+            background-color: white;
+            padding: 16px;
+        }
+        
+        .comment-section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+        
+        .comment-item {
+            margin-bottom: 16px;
+        }
+        
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #f04848;
+            margin-right: 8px;
+        }
+        
+        .comment-username {
+            font-weight: bold;
+            font-size: 13px;
+        }
+        
+        .comment-content {
+            margin-left: 40px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .comment-stats {
+            margin-left: 40px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .comment-input-area {
+            position: fixed;
+            bottom: 60px;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 10px 16px;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .comment-input {
+            flex: 1;
+            padding: 8px 12px;
+            background-color: #f5f5f5;
+            border: none;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+        
+        .send-btn {
+            color: #f04848;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        /* 发帖页面样式 */
+        .create-post-container {
+            background-color: white;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .create-post-header {
+            background-color: #f04848;
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .cancel-btn {
+            font-size: 16px;
+        }
+        
+        .publish-btn {
+            background-color: white;
+            color: #f04848;
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .post-type-selector {
+            display: flex;
+            padding: 12px 0;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .post-type-item {
+            flex: 1;
+            text-align: center;
+            font-size: 14px;
+            padding: 6px 0;
+        }
+        
+        .post-type-item.active {
+            color: #f04848;
+            border-bottom: 2px solid #f04848;
+        }
+        
+        .post-title-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            font-size: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .post-content-input {
+            width: 100%;
+            min-height: 200px;
+            padding: 16px;
+            border: none;
+            font-size: 16px;
+            font-family: inherit;
+            resize: none;
+        }
+        
+        .editor-toolbar {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tool-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .tool-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #ddd;
+            border-radius: 4px;
+        }
+        
+        /* 个人中心样式 */
+        .profile-container {
+            background-color: white;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+        
+        .profile-header {
+            background-color: #f04848;
+            padding: 30px 16px 20px;
+            color: white;
+        }
+        
+        .profile-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: white;
+            margin-right: 16px;
+        }
+        
+        .profile-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .profile-id {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .profile-stat-item {
+            text-align: center;
+        }
+        
+        .profile-stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        
+        .profile-stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .menu-section {
+            margin-top: 12px;
+            background-color: white;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #ddd;
+            border-radius: 4px;
+        }
+        
+        /* 切换标签样式 */
+        .tabs {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 14px;
+            position: relative;
+        }
+        
+        .tab-item.active {
+            color: #f04848;
+        }
+        
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 40%;
+            right: 40%;
+            height: 2px;
+            background-color: #f04848;
+        }
+        
+        /* 页面切换容器 */
+        .page-container {
+            position: relative;
+            height: calc(100vh - 60px);
+        }
+        
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .page.active {
+            transform: translateX(0);
+            z-index: 10;
+        }
+        
+        .page.left {
+            transform: translateX(-100%);
+            z-index: 5;
+        }
+        
+        .page.right {
+            transform: translateX(100%);
+            z-index: 5;
+        }
+        
+        /* 隐藏特定页面，默认显示首页 */
+        #post-detail-page,
+        #create-post-page,
+        #profile-page {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面容器 -->
+    <div class="page-container">
+        
+        <!-- 首页 -->
+        <div id="home-page" class="page active">
+            <!-- 顶部导航 -->
+            <div class="top-nav">
+                <div class="logo">百度贴吧</div>
+                <div class="actions">
+                    <div class="nav-icon"></div>
+                    <div class="nav-icon"></div>
+                </div>
+            </div>
+            
+            <!-- 搜索栏 -->
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="搜索感兴趣的内容">
+            </div>
+            
+            <!-- 分类导航 -->
+            <div class="category-nav">
+                <div class="category-item active">推荐</div>
+                <div class="category-item">热门</div>
+                <div class="category-item">关注</div>
+                <div class="category-item">科技</div>
+                <div class="category-item">娱乐</div>
+                <div class="category-item">游戏</div>
+                <div class="category-item">生活</div>
+                <div class="category-item">体育</div>
+            </div>
+            
+            <!-- 帖子列表 -->
+            <div class="post-list">
+                <!-- 帖子1 -->
+                <div class="post-card" onclick="switchPage('post-detail-page')">
+                    <div class="post-header">
+                        <div class="avatar"></div>
+                        <div class="user-info">
+                            <div class="username">科技爱好者</div>
+                            <div class="post-time">2小时前 · 电脑吧</div>
+                        </div>
+                    </div>
+                    <div class="post-content">【分享】2025年最值得入手的笔记本电脑推荐，从轻薄本到游戏本，覆盖各种价位段，总有一款适合你！</div>
+                    <div class="post-media">
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                    </div>
+                    <div class="post-stats">
+                        <div class="stat-item">👍 238</div>
+                        <div class="stat-item">💬 156</div>
+                        <div class="stat-item">⭐ 89</div>
+                        <div class="stat-item">📤 分享</div>
+                    </div>
+                </div>
+                
+                <!-- 帖子2 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar"></div>
+                        <div class="user-info">
+                            <div class="username">游戏达人</div>
+                            <div class="post-time">4小时前 · 游戏吧</div>
+                        </div>
+                    </div>
+                    <div class="post-content">《原神》4.8版本新角色强度分析，这个角色值得抽吗？详细测评和推荐配置！</div>
+                    <div class="post-media">
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                    </div>
+                    <div class="post-stats">
+                        <div class="stat-item">👍 562</div>
+                        <div class="stat-item">💬 218</div>
+                        <div class="stat-item">⭐ 145</div>
+                        <div class="stat-item">📤 分享</div>
+                    </div>
+                </div>
+                
+                <!-- 帖子3 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar"></div>
+                        <div class="user-info">
+                            <div class="username">美食博主</div>
+                            <div class="post-time">昨天 · 美食吧</div>
+                        </div>
+                    </div>
+                    <div class="post-content">【家常菜谱】简单易学的红烧肉做法，肉质鲜嫩多汁，香气四溢，新手也能一次成功！</div>
+                    <div class="post-media">
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                    </div>
+                    <div class="post-stats">
+                        <div class="stat-item">👍 892</div>
+                        <div class="stat-item">💬 324</div>
+                        <div class="stat-item">⭐ 412</div>
+                        <div class="stat-item">📤 分享</div>
+                    </div>
+                </div>
+                
+                <!-- 更多帖子... -->
+            </div>
+            
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-item active">
+                    <div class="nav-icon"></div>
+                    <span>首页</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"></div>
+                    <span>发现</span>
+                </div>
+                <div class="nav-item" onclick="switchPage('create-post-page')">
+                    <div class="nav-icon"></div>
+                    <span>发布</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"></div>
+                    <span>消息</span>
+                </div>
+                <div class="nav-item" onclick="switchPage('profile-page')">
+                    <div class="nav-icon"></div>
+                    <span>我的</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 帖子详情页 -->
+        <div id="post-detail-page" class="page">
+            <!-- 顶部导航 -->
+            <div class="top-nav">
+                <div class="logo" onclick="switchPage('home-page')">&lt; 返回</div>
+                <div class="actions">
+                    <div class="nav-icon"></div>
+                    <div class="nav-icon"></div>
+                </div>
+            </div>
+            
+            <div class="post-detail-container">
+                <!-- 帖子内容 -->
+                <div class="detail-post-content">
+                    <div class="post-header">
+                        <div class="avatar"></div>
+                        <div class="user-info">
+                            <div class="username">科技爱好者</div>
+                            <div class="post-time">2小时前 · 电脑吧</div>
+                        </div>
+                    </div>
+                    <h1 class="post-title">【分享】2025年最值得入手的笔记本电脑推荐</h1>
+                    <div class="post-content">
+                        大家好，今天给大家带来2025年最值得入手的笔记本电脑推荐，涵盖各个价位段和使用场景，希望能帮助大家找到适合自己的产品。
+                        
+                        <br><br>首先是轻薄本推荐：
+                        
+                        <br><br>1. 预算5000元以下：联想小新Pro 14，性价比之王，适合日常办公和轻度娱乐。
+                        
+                        <br><br>2. 预算5000-8000元：戴尔XPS 13，做工精良，性能强劲，屏幕素质优秀。
+                        
+                        <br><br>3. 预算8000元以上：苹果MacBook Air M3，续航出色，系统流畅，适合创意工作者。
+                        
+                        <br><br>游戏本推荐：
+                        
+                        <br><br>1. 预算6000-8000元：华硕ROG魔霸新锐，性能强劲，散热优秀。
+                        
+                        <br><br>2. 预算8000-12000元：微星GE78 HX，大屏幕高刷，游戏体验出色。
+                        
+                        <br><br>3. 预算12000元以上：外星人Area-51m，旗舰配置，顶级体验。
+                        
+                        <br><br>以上就是我对2025年笔记本电脑的推荐，大家有什么问题可以在评论区讨论。
+                    </div>
+                    <div class="post-media">
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                        <div class="media-item"></div>
+                    </div>
+                    <div class="detail-post-stats">
+                        <div class="stat-item">👍 238</div>
+                        <div class="stat-item">💬 156</div>
+                        <div class="stat-item">⭐ 89</div>
+                        <div class="stat-item">📤 分享</div>
+                    </div>
+                </div>
+                
+                <!-- 评论区 -->
+                <div class="comment-section">
+                    <div class="comment-section-title">评论 (156)</div>
+                    
+                    <!-- 评论1 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar"></div>
+                            <div class="comment-username">笔记本小白</div>
+                        </div>
+                        <div class="comment-content">非常感谢推荐！我正好想入手一台轻薄本，预算6000左右，有什么具体型号推荐吗？</div>
+                        <div class="comment-stats">
+                            <span>1小时前</span>
+                            <span> · </span>
+                            <span>👍 12</span>
+                            <span> · </span>
+                            <span>回复</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 评论2 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar"></div>
+                            <div class="comment-username">科技达人</div>
+                        </div>
+                        <div class="comment-content">我觉得可以考虑戴尔XPS 13或者惠普战66，都是不错的选择！</div>
+                        <div class="comment-stats">
+                            <span>45分钟前</span>
+                            <span> · </span>
+                            <span>👍 8</span>
+                            <span> · </span>
+                            <span>回复</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 评论3 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar"></div>
+                            <div class="comment-username">游戏玩家</div>
+                        </div>
+                        <div class="comment-content">游戏本推荐很到位！微星的散热确实不错，我用的就是GE系列。</div>
+                        <div class="comment-stats">
+                            <span>30分钟前</span>
+                            <span> · </span>
+                            <span>👍 15</span>
+                            <span> · </span>
+                            <span>回复</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 更多评论... -->
+                </div>
+            </div>
+            
+            <!-- 评论输入框 -->
+            <div class="comment-input-area">
+                <input type="text" class="comment-input" placeholder="说点什么...">
+                <div class="send-btn">发送</div>
+            </div>
+            
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="switchPage('home-page')">
+                    <div class="nav-icon"></div>
+                    <span>首页</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"></div>
+                    <span>发现</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"></div>
+                    <span>发布</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"></div>
+                    <span>消息</span>
+                </div>
+                <div class="nav-item" onclick="switchPage('profile-page')">
+                    <div class="nav-icon"></div>
+                    <span>我的</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 发帖页面 -->
+        <div id="create-post-page" class="page">
+            <!-- 顶部导航 -->
+            <div class="create-post-header">
+                <div class="cancel-btn" onclick="switchPage('home-page')">取消</div>
+                <div class="publish-btn">发布</div>
+            </div>
+            
+            <!-- 帖子类型选择 -->
+            <div class="post-type-selector">
+                <div class="post-type-item active">普通帖</div>
+                <div class="post-type-item">讨论帖</div>
+                <div class="post-type-item">求助帖</div>
+                <div class="post-type-item">分享帖</div>
+            </div>
+            
+            <!-- 标题输入 -->
+            <input type="text" class="post-title-input" placeholder="请输入帖子标题（5-50字）">
+            
+            <!-- 内容输入 -->
+            <textarea class="post-content-input" placeholder="请输入帖子内容..."></textarea>
+            
+            <!-- 编辑器工具栏 -->
+            <div class="editor-toolbar">
+                <div class="tool-item">
+                    <div class="tool-icon"></div>
+                    <span>图片</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon"></div>
+                    <span>视频</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon"></div>
+                    <span>表情</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon"></div>
+                    <span>话题</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon"></div>
+                    <span>更多</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 个人中心页面 -->
+        <div id="profile-page" class="page">
+            <!-- 顶部导航 -->
+            <div class="top-nav">
+                <div class="logo">个人中心</div>
+                <div class="actions">
+                    <div class="nav-icon"></div>
+                    <div class="nav-icon"></div>
+                </div>
+            </div>
+            
+            <!-- 个人信息 -->
+            <div class="profile-header">
+                <div class="profile-info">
+                    <div class="profile-avatar"></div>
+                    <div>
+                        <div class="profile-name">我的用户名</div>
+                        <div class="profile-id">ID: 123456789</div>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat-item">
+                        <div class="profile-stat-value">128</div>
+                        <div class="profile-stat-label">关注</div>
+                    </div>
+                    <div class="profile-stat-item">
+                        <div class="profile-stat-value">256</div>
+                        <div class="profile-stat-label">粉丝</div>
+                    </div>
+                    <div class="profile-stat-item">
+                        <div class="profile-stat-value">512</div>
+                        <div class="profile-stat-label">获赞</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 标签切换 -->
+            <div class="tabs">
+                <div class="tab-item active">帖子</div>
+                <div class="tab-item">收藏</div>
+                <div class="tab-item">点赞</div>
+                <div class="tab-item">足迹</div>
+            </div>
+            
+            <!-- 功能菜单 -->
+            <div class="menu-section">
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <div class="menu-icon"></div>
+                        <span>我的贴吧</span>
+                    </div>
+                    <span>&gt;</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <div class="menu-icon"></div>
+                        <span>我的消息</span>
+                    </div>
+                    <span>&gt;</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <div class="menu-icon"></div>
+                        <span>我的收藏</span>
+                    </div>
+                    <span>&gt;</span>
+                </div>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <div class="menu-icon"></div>
+                        <span>设置</span>
+                    </div>
+                    <span>&gt;</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <div class="menu-icon"></div>
+                        <span>帮助与反馈</span>
+                    </div>
+                    <span>&gt;</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-left">
+                        <div class="menu-icon"></div>
+                        <span>关于我们</span>
+                    </div>
+                    <span>&gt;</span>
+                </div>
+            </div>
+            
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="switchPage('home-page')">
+                    <div class="nav-icon"></div>
+                    <span>首页</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"></div>
+                    <span>发现</span>
+                </div>
+                <div class="nav-item" onclick="switchPage('create-post-page')">
+                    <div class="nav-icon"></div>
+                    <span>发布</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon"></div>
+                    <span>消息</span>
+                </div>
+                <div class="nav-item active">
+                    <div class="nav-icon"></div>
+                    <span>我的</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 页面切换功能
+        function switchPage(pageId) {
+            // 显示目标页面，隐藏其他页面
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            const targetPage = document.getElementById(pageId);
+            targetPage.style.display = 'block';
+            
+            // 简单的页面切换动画
+            pages.forEach(page => {
+                page.classList.remove('active', 'left', 'right');
+            });
+            
+            targetPage.classList.add('active');
+        }
+        
+        // 初始化时显示首页
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('home-page').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
