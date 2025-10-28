@@ -1,0 +1,370 @@
+{% extends "tieba/base.html" %}
+
+{% block title %}百度贴吧 - 全球最大的中文社区{% endblock %}
+
+{% block css %}
+{{ block.super }}
+<style>
+    /* 轮播图区域 */
+    .carousel-section {
+        background-color: #fff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .carousel {
+        position: relative;
+        height: 300px;
+        overflow: hidden;
+        border-radius: 4px;
+    }
+    
+    .carousel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .carousel-indicators {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+    }
+    
+    .carousel-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: rgba(255,255,255,0.6);
+        cursor: pointer;
+    }
+    
+    .carousel-indicator.active {
+        background-color: white;
+    }
+    
+    /* 内容区域布局 */
+    .content-layout {
+        display: flex;
+        gap: 20px;
+    }
+    
+    /* 左侧热门贴吧列表 */
+    .left-section {
+        flex: 1;
+        min-width: 280px;
+    }
+    
+    .section-card {
+        background-color: #fff;
+        border-radius: 4px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .section-header {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        font-weight: bold;
+        font-size: 16px;
+        color: #f04848;
+    }
+    
+    .tieba-list {
+        padding: 0 15px;
+    }
+    
+    .tieba-item {
+        padding: 12px 0;
+        border-bottom: 1px solid #f5f5f5;
+        display: flex;
+        align-items: center;
+    }
+    
+    .tieba-item:last-child {
+        border-bottom: none;
+    }
+    
+    .tieba-rank {
+        width: 20px;
+        height: 20px;
+        background-color: #f04848;
+        color: white;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        margin-right: 10px;
+    }
+    
+    .tieba-info {
+        flex: 1;
+    }
+    
+    .tieba-name {
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+    
+    .tieba-stats {
+        font-size: 12px;
+        color: #999;
+    }
+    
+    /* 右侧热门帖子列表 */
+    .right-section {
+        flex: 3;
+        min-width: 0;
+    }
+    
+    .post-item {
+        padding: 15px;
+        border-bottom: 1px solid #f5f5f5;
+        display: flex;
+    }
+    
+    .post-item:last-child {
+        border-bottom: none;
+    }
+    
+    .post-info {
+        flex: 1;
+        margin-right: 15px;
+    }
+    
+    .post-title {
+        font-size: 16px;
+        margin-bottom: 8px;
+        color: #333;
+        text-decoration: none;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    .post-title:hover {
+        color: #f04848;
+    }
+    
+    .post-excerpt {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        line-height: 1.5;
+    }
+    
+    .post-meta {
+        display: flex;
+        font-size: 12px;
+        color: #999;
+    }
+    
+    .post-meta span {
+        margin-right: 15px;
+    }
+    
+    .post-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #f04848;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+        .content-layout {
+            flex-direction: column;
+        }
+        
+        .left-section {
+            order: 2;
+        }
+        
+        .right-section {
+            order: 1;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- 轮播图/推荐区域 -->
+    <div class="carousel-section">
+        <div class="carousel">
+            <img src="https://via.placeholder.com/1200x300?text=百度贴吧推荐内容" alt="推荐内容">
+            <div class="carousel-indicators">
+                <span class="carousel-indicator active"></span>
+                <span class="carousel-indicator"></span>
+                <span class="carousel-indicator"></span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 内容布局：热门贴吧列表 + 热门帖子列表 -->
+    <div class="content-layout">
+        <!-- 左侧热门贴吧列表 -->
+        <div class="left-section">
+            <div class="section-card">
+                <div class="section-header">热门贴吧</div>
+                <div class="tieba-list">
+                    <div class="tieba-item">
+                        <div class="tieba-rank">1</div>
+                        <div class="tieba-info">
+                            <div class="tieba-name">百度贴吧</div>
+                            <div class="tieba-stats">2000万帖子 · 1000万关注</div>
+                        </div>
+                    </div>
+                    <div class="tieba-item">
+                        <div class="tieba-rank">2</div>
+                        <div class="tieba-info">
+                            <div class="tieba-name">娱乐明星</div>
+                            <div class="tieba-stats">1500万帖子 · 800万关注</div>
+                        </div>
+                    </div>
+                    <div class="tieba-item">
+                        <div class="tieba-rank">3</div>
+                        <div class="tieba-info">
+                            <div class="tieba-name">游戏</div>
+                            <div class="tieba-stats">1200万帖子 · 600万关注</div>
+                        </div>
+                    </div>
+                    <div class="tieba-item">
+                        <div class="tieba-rank">4</div>
+                        <div class="tieba-info">
+                            <div class="tieba-name">美食</div>
+                            <div class="tieba-stats">1000万帖子 · 500万关注</div>
+                        </div>
+                    </div>
+                    <div class="tieba-item">
+                        <div class="tieba-rank">5</div>
+                        <div class="tieba-info">
+                            <div class="tieba-name">旅游</div>
+                            <div class="tieba-stats">800万帖子 · 400万关注</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧热门帖子列表 -->
+        <div class="right-section">
+            <div class="section-card">
+                <div class="section-header">热门帖子</div>
+                <div class="post-list">
+                    <div class="post-item">
+                        <div class="post-info">
+                            <a href="#" class="post-title">【讨论】2025年最值得期待的电影有哪些？</a>
+                            <div class="post-excerpt">马上就到2025年了，有哪些电影是大家最期待的呢？我个人非常期待《复仇者联盟5》和《阿凡达3》，不知道大家怎么看？</div>
+                            <div class="post-meta">
+                                <span>来自：电影吧</span>
+                                <span>作者：影迷007</span>
+                                <span>回复：128</span>
+                                <span>浏览：5.2万</span>
+                            </div>
+                        </div>
+                        <div class="post-avatar">影</div>
+                    </div>
+                    
+                    <div class="post-item">
+                        <div class="post-info">
+                            <a href="#" class="post-title">【分享】我的减肥成功经验，三个月瘦了20斤</a>
+                            <div class="post-excerpt">作为一个曾经的胖子，我想分享一下我的减肥经验。其实减肥最重要的就是坚持，管住嘴迈开腿，再配合合理的饮食结构，效果真的很明显...</div>
+                            <div class="post-meta">
+                                <span>来自：减肥吧</span>
+                                <span>作者：健身达人</span>
+                                <span>回复：256</span>
+                                <span>浏览：8.7万</span>
+                            </div>
+                        </div>
+                        <div class="post-avatar">健</div>
+                    </div>
+                    
+                    <div class="post-item">
+                        <div class="post-info">
+                            <a href="#" class="post-title">【求助】电脑突然开不了机了，有大神知道怎么解决吗？</a>
+                            <div class="post-excerpt">昨天还好好的，今天早上起来开机就黑屏，电源灯是亮的，但是屏幕没有反应，键盘也没反应，有遇到过类似情况的朋友吗？</div>
+                            <div class="post-meta">
+                                <span>来自：电脑吧</span>
+                                <span>作者：电脑小白</span>
+                                <span>回复：64</span>
+                                <span>浏览：2.3万</span>
+                            </div>
+                        </div>
+                        <div class="post-avatar">电</div>
+                    </div>
+                    
+                    <div class="post-item">
+                        <div class="post-info">
+                            <a href="#" class="post-title">【推荐】这家餐厅的川菜真的太正宗了！</a>
+                            <div class="post-excerpt">周末和朋友去吃了一家川菜馆，麻婆豆腐、水煮鱼、辣子鸡都做得非常地道，价格也很实惠，推荐给大家...</div>
+                            <div class="post-meta">
+                                <span>来自：美食吧</span>
+                                <span>作者：吃货一枚</span>
+                                <span>回复：42</span>
+                                <span>浏览：1.8万</span>
+                            </div>
+                        </div>
+                        <div class="post-avatar">吃</div>
+                    </div>
+                    
+                    <div class="post-item">
+                        <div class="post-info">
+                            <a href="#" class="post-title">【经验】第一次养猫需要准备什么？</a>
+                            <div class="post-excerpt">最近打算领养一只小猫，但是从来没有养过，想问问大家第一次养猫需要准备哪些东西，有什么需要注意的事项？</div>
+                            <div class="post-meta">
+                                <span>来自：养猫吧</span>
+                                <span>作者：爱猫人士</span>
+                                <span>回复：93</span>
+                                <span>浏览：3.5万</span>
+                            </div>
+                        </div>
+                        <div class="post-avatar">猫</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+<script>
+    // 轮播图简单实现
+    document.addEventListener('DOMContentLoaded', function() {
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', function() {
+                // 移除所有active类
+                indicators.forEach(item => item.classList.remove('active'));
+                // 为当前点击项添加active类
+                this.classList.add('active');
+                // 这里可以添加图片切换逻辑
+            });
+        });
+        
+        // 自动轮播
+        let currentIndex = 0;
+        setInterval(function() {
+            indicators.forEach(item => item.classList.remove('active'));
+            currentIndex = (currentIndex + 1) % indicators.length;
+            indicators[currentIndex].classList.add('active');
+        }, 3000);
+    });
+</script>
+{% endblock %}
